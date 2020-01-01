@@ -1,0 +1,37 @@
+# Post-Quantum Cryptography (pure-Python, no liboqs required)
+dilithium-py>=0.0.1
+kyber-py>=0.0.1
+
+# Machine Learning
+torch>=2.2.0
+scikit-learn>=1.4.0
+xgboost>=2.0.3
+numpy>=1.26.3
+pandas>=2.1.4
+
+# API Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.3
+pydantic-settings>=2.1.0
+python-multipart>=0.0.6
+
+# Cryptography (AES-256-GCM, HKDF, hashing)
+cryptography>=42.0.0
+
+# Storage
+sqlalchemy>=2.0.25
+asyncpg>=0.29.0
+aiosqlite>=0.19.0
+redis[hiredis]>=5.0.1
+
+# Differential Privacy
+diffprivlib>=0.6.4
+
+# Carrier encoding
+pillow>=10.2.0
+
+# Utilities
+httpx>=0.26.0
+structlog>=24.1.0
+python-jose[cryptography]>=3.3.0
