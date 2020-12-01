@@ -1,0 +1,69 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    command: uvicorn src.api.dashboard_api:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://qsc:qsc@postgres:5432/qsc
+      - REDIS_URL=redis://redis:6379/0
+      - FABRIC_NETWORK_PROFILE=/app/fabric/network.json
+      - HSM_BACKEND=software
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - .:/app
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: qsc
+      POSTGRES_PASSWORD: qsc
+      POSTGRES_DB: qsc
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  # Hyperledger Fabric (single-org dev network)
+  fabric-ca:
+    image: hyperledger/fabric-ca:1.5
+    environment:
+      - FABRIC_CA_HOME=/etc/hyperledger/fabric-ca-server
+      - FABRIC_CA_SERVER_CA_NAME=ca-org1
+    ports:
+      - "7054:7054"
+    command: sh -c 'fabric-ca-server start -b admin:adminpw -d'
+
+  orderer:
+    image: hyperledger/fabric-orderer:2.5
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_GENESISMETHOD=file
+    ports:
+      - "7050:7050"
+
+  peer0:
+    image: hyperledger/fabric-peer:2.5
+    environment:
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_PEER_ID=peer0.org1.qsc.com
+      - CORE_PEER_ADDRESS=peer0:7051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:7051
+      - FABRIC_LOGGING_SPEC=INFO
+    ports:
+      - "7051:7051"
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+
+volumes:
+  postgres_data:
