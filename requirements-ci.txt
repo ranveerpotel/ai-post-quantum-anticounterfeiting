@@ -1,0 +1,28 @@
+# CI requirements — excludes torch (behavioral LSTM) to keep install fast
+# Full dependencies (including torch) are in requirements.txt
+
+# Post-Quantum Cryptography
+dilithium-py>=0.0.1
+kyber-py>=0.0.1
+
+# Machine Learning (no torch)
+scikit-learn>=1.4.0
+xgboost>=2.0.3
+numpy>=1.26.3
+
+# API / Config
+pydantic>=2.5.3
+pydantic-settings>=2.1.0
+
+# Cryptography
+cryptography>=42.0.0
+
+# Carrier encoding
+pillow>=10.2.0
+
+# Utilities
+structlog>=24.1.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
