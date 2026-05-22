@@ -3,7 +3,7 @@
 
 # Post-Quantum Cryptography
 dilithium-py>=0.0.1
-kyber-py>=0.0.1
+kyber-py>=1.2.0
 
 # Machine Learning (no torch)
 scikit-learn>=1.4.0
