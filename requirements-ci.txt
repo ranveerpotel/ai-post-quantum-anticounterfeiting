@@ -7,7 +7,7 @@ kyber-py>=0.0.1
 
 # Machine Learning (no torch)
 scikit-learn>=1.4.0
-xgboost>=2.0.3
+xgboost>=3.2.0
 numpy>=1.26.3
 
 # API / Config
