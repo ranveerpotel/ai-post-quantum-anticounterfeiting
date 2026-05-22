@@ -29,7 +29,7 @@ redis[hiredis]>=5.0.1
 diffprivlib>=0.6.4
 
 # Carrier encoding
-pillow>=10.2.0
+pillow>=12.2.0
 
 # Utilities
 httpx>=0.26.0

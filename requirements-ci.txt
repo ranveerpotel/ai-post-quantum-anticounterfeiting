@@ -18,7 +18,7 @@ pydantic-settings>=2.1.0
 cryptography>=42.0.0
 
 # Carrier encoding
-pillow>=10.2.0
+pillow>=12.2.0
 
 # Utilities
 structlog>=24.1.0
