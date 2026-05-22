@@ -1,6 +1,6 @@
 # Post-Quantum Cryptography (pure-Python, no liboqs required)
 dilithium-py>=0.0.1
-kyber-py>=0.0.1
+kyber-py>=1.2.0
 
 # Machine Learning
 torch>=2.2.0
