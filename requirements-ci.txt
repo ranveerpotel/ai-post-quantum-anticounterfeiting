@@ -6,7 +6,7 @@ dilithium-py>=0.0.1
 kyber-py>=0.0.1
 
 # Machine Learning (no torch)
-scikit-learn>=1.4.0
+scikit-learn>=1.8.0
 xgboost>=2.0.3
 numpy>=1.26.3
 
